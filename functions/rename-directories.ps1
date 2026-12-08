@@ -43,10 +43,13 @@ function Rename-Directory {
             if ($updatedName.Contains("_")) {
                 Rename-Item -Path $directoryPath -NewName $updatedName.Replace("_", "-") #-WhatIf
             }
-            # Change directory name without the need to remove underscores 
+            elseif ($updatedName.Contains(" ")) {
+                Rename-Item -Path $directoryPath -NewName $updatedName.Replace(" ", "-") #-WhatIf
+            }
             else {
                 Rename-Item -Path $directoryPath -NewName $updatedName #-WhatIf 
             }
+
         }
         catch {
             Write-Host "Error renaming directory $($directoryPath): $_"
@@ -54,7 +57,7 @@ function Rename-Directory {
     }
 }
 
-$repoToModify = "C:\Users\steve\source\repos\powershell-sandbox\functions"
+$repoToModify = "C:\Users\steve\source\repos\azure-cloud-automation"
 $script = Read-Host "Enter the value to remove from directory names"
 
 $allDirectories = Get-AllDirectories -pathAddress $repoToModify
