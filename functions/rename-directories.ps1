@@ -1,5 +1,5 @@
 ﻿function Get-AllDirectories {
-    [cmdletbinding()]
+    [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
         [string]$pathAddress
@@ -54,8 +54,8 @@ function Rename-Directory {
     }
 }
 
-$repoToModify = ""
-$script = Read-Host "Enter the value to remove from directory names: "
+$repoToModify = "C:\Users\steve\source\repos\powershell-sandbox\functions"
+$script = Read-Host "Enter the value to remove from directory names"
 
 $allDirectories = Get-AllDirectories -pathAddress $repoToModify
 $allDirectories | ForEach-Object {
