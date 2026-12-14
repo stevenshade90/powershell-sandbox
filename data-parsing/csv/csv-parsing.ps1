@@ -21,3 +21,6 @@ $csvData | Where-Object { $_."Services Performed" -like "*Transmission*" } | Sel
 Import-Csv -Path $fileName -Delimiter ","
 
 Write-Host "Number of rows in the CSV file: $($csvData.Count)"
+
+# New header
+Import-Csv -Path $fileName -Header "The Date", "The Odometer", "The Servicer", "The Services Performed"
