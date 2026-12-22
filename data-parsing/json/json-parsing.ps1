@@ -1,0 +1,1 @@
+Get-Content -Path .\json-data* -Raw

@@ -1,0 +1,22 @@
+{
+	"People": [
+		{
+			"FirstName": "Steve",
+			"LastName": "Shade",
+			"Education": "Masters",
+			"Age": "36"
+		},
+		{
+			"FirstName": "Jeromy",
+			"LastName": "Blume",
+			"Education": "PhD",
+			"Age": "75"
+		},
+		{
+			"FirstName": "Todd",
+			"LastName": "Tench",
+			"Education": "HS Diploma",
+			"Age": "96"
+		}
+	]
+}
