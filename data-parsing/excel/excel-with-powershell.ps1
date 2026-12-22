@@ -22,5 +22,10 @@ foreach ($sheet in $excelSheets) {
 Get-Process `
 | Select-Object -Property *,
     @{Name = 'Timestamp';Expression = { Get-Date -Format 'MM-dd-yy hh:mm:ss' }},
-    @{Name = "Location";Expression= {(Get-Location).Path}}`
-| Export-Excel "C:\Users\steve\source\repos\powershell-sandbox\data-parsing\excel\MyProcesses.xlsx" -WorksheetName 'ProcessesOverTime'
+    @{Name = "Location";Expression = {(Get-Location).Path}}`
+| Export-Excel "C:\Users\steve\source\repos\powershell-sandbox\data-parsing\excel\MyProcesses.xlsx" -WorksheetName 'ProcessesOverTime' -Append
+
+# Testing more specific output
+Get-Service `
+    | Select-Object -Property Name, Status, @{Name="Timestamp";Expression={Get-Date -Format 'MM-dd-yy hh:mm:ss'}} `
+    | Export-Excel "C:\Users\steve\source\repos\powershell-sandbox\data-parsing\excel\MyProcesses.xlsx" -WorksheetName 'Services'
