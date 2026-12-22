@@ -6,3 +6,7 @@ Get-Content -Path .\json-data* -Raw
 
 # Pulling previously created CSV data and converting to JSON
 Import-Csv -Path "C:\Users\steve\source\repos\powershell-sandbox\data-parsing\csv\Results.csv" | ConvertTo-Json
+
+$data = Invoke-WebRequest -Uri 'http://api.postcodes.io/random/postcodes'
+$object = $data.Content | ConvertFrom-Json
+$object.result  
