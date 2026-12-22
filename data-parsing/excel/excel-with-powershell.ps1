@@ -29,3 +29,8 @@ Get-Process `
 Get-Service `
     | Select-Object -Property Name, Status, @{Name="Timestamp";Expression={Get-Date -Format 'MM-dd-yy hh:mm:ss'}} `
     | Export-Excel "C:\Users\steve\source\repos\powershell-sandbox\data-parsing\excel\MyProcesses.xlsx" -WorksheetName 'Services'
+
+# Testing pivot tables
+Import-Excel "C:\Users\steve\source\repos\powershell-sandbox\data-parsing\excel\MyProcesses.xlsx" -WorksheetName 'Services' `
+    | Export-Excel -Path "C:\Users\steve\source\repos\powershell-sandbox\data-parsing\excel\MyProcesses.xlsx" -Show -IncludePivotTable `
+        -PivotRows Name,Timestamp -PivotData @{Timestamp = 'count'} -PivotColumns Status
